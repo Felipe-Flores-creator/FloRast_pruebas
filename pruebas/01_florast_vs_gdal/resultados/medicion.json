@@ -1,0 +1,155 @@
+{
+  "florast": "0.0.3",
+  "gdal": "GDAL 3.13.3 \"Iowa City\", released 2026/08/13",
+  "repeticiones": 3,
+  "mosaico_4": [
+    {
+      "caso": "FloRast, límite 64 MiB",
+      "memoria_mib": 62,
+      "segundos": 4.75,
+      "segundos_min": 3.22,
+      "segundos_max": 5.1,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        3200,
+        2400
+      ]
+    },
+    {
+      "caso": "FloRast, límite 128 MiB",
+      "memoria_mib": 99,
+      "segundos": 4.47,
+      "segundos_min": 4.46,
+      "segundos_max": 4.68,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        3200,
+        2400
+      ]
+    },
+    {
+      "caso": "gdalwarp, todos los núcleos",
+      "memoria_mib": 160,
+      "segundos": 4.64,
+      "segundos_min": 4.41,
+      "segundos_max": 4.73,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        3200,
+        2400
+      ]
+    },
+    {
+      "caso": "gdalwarp, mínima memoria",
+      "memoria_mib": 91,
+      "segundos": 7.78,
+      "segundos_min": 7.77,
+      "segundos_max": 9.49,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        3200,
+        2400
+      ]
+    },
+    {
+      "caso": "gdalbuildvrt + gdal_translate",
+      "memoria_mib": 132,
+      "segundos": 4.46,
+      "segundos_min": 3.94,
+      "segundos_max": 4.47,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        3200,
+        2400
+      ]
+    }
+  ],
+  "mosaico_16": [
+    {
+      "caso": "FloRast, límite 64 MiB",
+      "memoria_mib": 68,
+      "segundos": 17.29,
+      "segundos_min": 2.43,
+      "segundos_max": 21.01,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        6300,
+        4700
+      ]
+    },
+    {
+      "caso": "FloRast, límite 128 MiB",
+      "memoria_mib": 112,
+      "segundos": 16.65,
+      "segundos_min": 1.6,
+      "segundos_max": 19.81,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        6300,
+        4700
+      ]
+    },
+    {
+      "caso": "gdalwarp, todos los núcleos",
+      "memoria_mib": 378,
+      "segundos": 16.86,
+      "segundos_min": 3.88,
+      "segundos_max": 19.0,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        6300,
+        4700
+      ]
+    },
+    {
+      "caso": "gdalwarp, mínima memoria",
+      "memoria_mib": 102,
+      "segundos": 20.24,
+      "segundos_min": 16.76,
+      "segundos_max": 43.04,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        6300,
+        4700
+      ]
+    },
+    {
+      "caso": "gdalbuildvrt + gdal_translate",
+      "memoria_mib": 266,
+      "segundos": 1.98,
+      "segundos_min": 1.71,
+      "segundos_max": 18.29,
+      "pixeles_iguales_a_gdalwarp": true,
+      "tamano_px": [
+        6300,
+        4700
+      ]
+    }
+  ],
+  "zonal": [
+    {
+      "caso": "FloRast, límite 64 MiB",
+      "memoria_mib": 59,
+      "segundos": 0.1,
+      "segundos_min": 0.1,
+      "segundos_max": 0.13
+    },
+    {
+      "caso": "gdal raster zonal-stats",
+      "memoria_mib": 80,
+      "segundos": 0.21,
+      "segundos_min": 0.2,
+      "segundos_max": 0.21
+    }
+  ],
+  "zonal_diferencia_relativa_maxima": 3.447637387722521e-14,
+  "control": {
+    "llamada_vuelve_ms": 1.8,
+    "avance_al_cancelar": 0.11,
+    "cancelado": true,
+    "cancelar_ms": 67.7,
+    "archivos_tras_cancelar": [],
+    "error_sin_memoria": "memoria insuficiente para el bloque 0 (Window { col: 0, row: 0, width: 512, height: 512 }) (13.4 MiB; el límite de memoria es 4.0 MiB). Aumente el límite de memoria o reduzca el tamaño de bloque",
+    "archivos_tras_error": []
+  }
+}

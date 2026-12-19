@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+florast-env/
+
+# Lo que cada prueba vuelve a generar al ejecutarse
+pruebas/*/salida/

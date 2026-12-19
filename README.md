@@ -1,0 +1,51 @@
+# Pruebas de FloRast
+
+Pruebas pequeñas y repetibles de [FloRast](https://github.com/Felipe-Flores-creator/FloRast), un
+motor ráster en Rust que se usa desde Python y no necesita GDAL. Cada prueba trae sus datos, su
+código y lo que se midió, para que cualquiera pueda repetirla y comprobarla.
+
+## Pruebas
+
+| N.º | Prueba | Qué muestra |
+|---|---|---|
+| 01 | [FloRast frente a GDAL](pruebas/01_florast_vs_gdal/README.md) | Mosaico de dron y estadísticas por zona: mismos valores que GDAL, con un límite de memoria elegido por el usuario |
+
+También hay una [muestra sin instalación](LEEME.md), con los resultados listos para abrir en QGIS:
+`python probar.py`.
+
+## Preparar el equipo (una sola vez)
+
+Se necesita **Windows de 64 bits**, **Python 3.10 o posterior** y **Git**. En PowerShell:
+
+```powershell
+git clone https://github.com/Felipe-Flores-creator/FloRast_pruebas.git
+cd FloRast_pruebas
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -c "import florast; print(florast.__version__)"
+```
+
+La última línea debe mostrar `0.0.3`. Después, siga el README de la prueba que le interese.
+
+## Qué hay en cada carpeta
+
+| Carpeta | Contenido |
+|---|---|
+| `pruebas/NN_nombre/` | Una prueba: `README.md`, el script y `resultados/` con lo medido |
+| `datos/` | Datos de entrada que comparten las pruebas. Son sintéticos |
+| `crear_datos/` | El script que creó esos datos |
+| `libreria/`, `probar.py`, `resultados/`, `vistas/` | La muestra sin instalación |
+
+## Agregar una prueba
+
+1. Cree `pruebas/NN_nombre/`, con el número siguiente.
+2. Incluya un `README.md` con: la pregunta, los datos, los comandos exactos, el resultado medido y
+   las limitaciones.
+3. Haga que el script escriba lo temporal en `salida/` (Git la ignora) y lo medido en `resultados/`.
+4. Anote las versiones y el equipo, y sume una fila a la tabla de arriba.
+
+## Licencia
+
+FloRast es de Felipe Flores y tiene [licencia propia](https://github.com/Felipe-Flores-creator/FloRast/blob/main/LICENSE):
+gratis para uso personal, educativo, de investigación e interno; incluirlo en un producto o servicio
+para terceros con fines de lucro requiere licencia comercial.
