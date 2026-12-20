@@ -1,4 +1,4 @@
-"""Prueba de FloRast: une tiles de dron y convierte una nube LiDAR, con un límite de RAM.
+"""Prueba de FloRast: une vuelos de dron reales y convierte una nube LiDAR real, con un límite de RAM.
 
 Uso (Python 3.10 o posterior, Windows de 64 bits; no necesita nada más):
     python probar.py            límite de 128 MiB
@@ -31,13 +31,15 @@ def correr(nombre, funcion, entrada, salida, **opciones):
 tiles = sorted(glob.glob(os.path.join(DATOS, "tiles_dron", "*.tif")))
 nube = [os.path.join(DATOS, "nube_lidar.laz")]
 
-correr("Mosaico de dron", florast.mosaic, tiles, "ortomosaico.tif")
+# Los vuelos son JPEG con el borde negro: nodata=0 evita que ese borde tape al vecino.
+correr("Mosaico de dron, 5 cm", florast.mosaic, tiles, "ortomosaico.tif", nodata=0)
+correr("Mosaico de dron, 25 cm", florast.mosaic, tiles, "ortomosaico_25cm.tif", nodata=0, resolution=0.25)
 superficie = correr("Superficie (techos y copas)", florast.lidar_to_raster, nube, "superficie_dsm.tif", resolution=0.5)
 correr("Terreno (solo suelo)", florast.lidar_to_raster, nube, "terreno_dtm.tif", resolution=1.0, statistic="mean", classes=[2])
 correr("Puntos por m2", florast.lidar_to_raster, nube, "densidad.tif", resolution=1.0, statistic="density")
 
 csv = os.path.join(SALIDA, "altura_por_zona.csv")
-florast.zonal_stats(superficie, os.path.join(DATOS, "zonas.geojson"), csv).result()
-print("Altura de la superficie por zona (m):")
+florast.zonal_stats(superficie, os.path.join(DATOS, "zonas_lidar.geojson"), csv).result()
+print("Altura de la superficie por hectárea (m sobre el nivel del mar):")
 for f in florast.read_zonal_csv(csv):
-    print(f"   {f['nombre']:8} media {f['_mean']:.2f}  mín. {f['_min']:.2f}  máx. {f['_max']:.2f}")
+    print(f"   {f['nombre']:4} media {f['_mean']:.2f}  mín. {f['_min']:.2f}  máx. {f['_max']:.2f}")

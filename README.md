@@ -4,11 +4,13 @@ Pruebas pequeñas y repetibles de [FloRast](https://github.com/Felipe-Flores-cre
 motor ráster en Rust que se usa desde Python y no necesita GDAL. Cada prueba trae sus datos, su
 código y lo que se midió, para que cualquiera pueda repetirla y comprobarla.
 
+![Qué gana con FloRast](pruebas/01_florast_vs_gdal/resultados/0_resumen.png)
+
 ## Pruebas
 
 | N.º | Prueba | Qué muestra |
 |---|---|---|
-| 01 | [FloRast frente a GDAL](pruebas/01_florast_vs_gdal/README.md) | Mosaico de dron y estadísticas por zona: mismos valores que GDAL, con un límite de memoria elegido por el usuario |
+| 01 | [FloRast frente a GDAL](pruebas/01_florast_vs_gdal/README.md) | Une 4 vuelos de dron reales y calcula estadísticas por hectárea: mismos valores que GDAL, con un límite de memoria elegido por el usuario |
 | 02 | [NBR y NDVI en alta resolución](pruebas/02_indices_alta_resolucion/README.md) | Incendio de Viña del Mar, campo y ciudad con Sentinel-2: antes, después y comprobación con el valor real |
 
 También hay una [muestra sin instalación](LEEME.md), con los resultados listos para abrir en QGIS:
@@ -33,9 +35,9 @@ La última línea debe mostrar `0.0.3`. Después, siga el README de la prueba qu
 | Carpeta | Contenido |
 |---|---|
 | `pruebas/NN_nombre/` | Una prueba: `README.md`, el script y `resultados/` con lo medido |
-| `datos/` | Datos de entrada que comparten las pruebas. Son sintéticos |
-| `crear_datos/` | El script que creó esos datos |
-| `libreria/`, `probar.py`, `resultados/`, `vistas/` | La muestra sin instalación |
+| `datos/` | Datos de entrada que comparten las pruebas. Son reales: ver [`FUENTES.md`](datos/FUENTES.md) |
+| `descargar_datos.py` | Baja los 3 vuelos que no vienen en el repositorio (98 MB), para repetir la prueba 01 con 7 |
+| `libreria/`, `probar.py`, `crear_vistas.py`, `resultados/`, `vistas/` | La muestra sin instalación |
 
 ## Agregar una prueba
 
@@ -47,6 +49,6 @@ La última línea debe mostrar `0.0.3`. Después, siga el README de la prueba qu
 
 ## Licencia
 
-FloRast es de Felipe Flores y tiene [licencia propia](https://github.com/Felipe-Flores-creator/FloRast/blob/main/LICENSE):
-gratis para uso personal, educativo, de investigación e interno; incluirlo en un producto o servicio
-para terceros con fines de lucro requiere licencia comercial.
+FloRast es de Felipe Flores Cuadra y tiene [licencia MIT](https://github.com/Felipe-Flores-creator/FloRast/blob/main/LICENSE)
+desde la versión 0.0.4. Las versiones 0.0.1 a 0.0.3 se publicaron con la licencia anterior. Los datos tienen
+sus propias licencias: ver [`FUENTES.md`](datos/FUENTES.md).

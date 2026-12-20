@@ -1,1 +1,4 @@
 florast==0.0.3
+numpy>=1.23
+matplotlib>=3.6
+rasterio>=1.3

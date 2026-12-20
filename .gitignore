@@ -5,3 +5,7 @@ florast-env/
 
 # Lo que cada prueba vuelve a generar al ejecutarse
 pruebas/*/salida/
+
+# Vuelos que baja descargar_datos.py y mosaico completo (pesa más de lo que GitHub admite)
+datos/tiles_dron_extra/
+resultados/ortomosaico.tif
