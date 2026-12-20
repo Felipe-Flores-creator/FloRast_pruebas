@@ -9,6 +9,7 @@ código y lo que se midió, para que cualquiera pueda repetirla y comprobarla.
 | N.º | Prueba | Qué muestra |
 |---|---|---|
 | 01 | [FloRast frente a GDAL](pruebas/01_florast_vs_gdal/README.md) | Mosaico de dron y estadísticas por zona: mismos valores que GDAL, con un límite de memoria elegido por el usuario |
+| 02 | [NBR y NDVI en alta resolución](pruebas/02_indices_alta_resolucion/README.md) | Incendio de Viña del Mar, campo y ciudad con Sentinel-2: antes, después y comprobación con el valor real |
 
 También hay una [muestra sin instalación](LEEME.md), con los resultados listos para abrir en QGIS:
 `python probar.py`.
