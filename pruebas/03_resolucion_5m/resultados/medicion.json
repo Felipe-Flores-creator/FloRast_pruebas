@@ -1,0 +1,98 @@
+{
+  "florast": "0.0.4 en desarrollo",
+  "limite_mib": 256,
+  "archivos": {
+    "indices_vina_10m.tif": {
+      "escena": "S2B_T19HBD_20240308T144913_L2A",
+      "segundos": 37.9,
+      "mib": 112,
+      "pixel_m": 10.0
+    },
+    "indices_vina_5m.tif": {
+      "escena": "S2B_T19HBD_20240308T144913_L2A",
+      "segundos": 16.3,
+      "mib": 251,
+      "pixel_m": 5.0
+    },
+    "color_vina_5m.tif": {
+      "escena": "S2B_T19HBD_20240308T144913_L2A",
+      "segundos": 16.7,
+      "mib": 255,
+      "pixel_m": 5.0
+    },
+    "indices_ohiggins_10m.tif": {
+      "escena": "S2A_T19HCB_20260216T144856_L2A",
+      "segundos": 12.2,
+      "mib": 82,
+      "pixel_m": 10.0
+    },
+    "indices_ohiggins_5m.tif": {
+      "escena": "S2A_T19HCB_20260216T144856_L2A",
+      "segundos": 20.0,
+      "mib": 83,
+      "pixel_m": 5.0
+    },
+    "color_ohiggins_5m.tif": {
+      "escena": "S2A_T19HCB_20260216T144856_L2A",
+      "segundos": 20.5,
+      "mib": 84,
+      "pixel_m": 5.0
+    },
+    "indices_santiago_10m.tif": {
+      "escena": "S2B_T19HCD_20260206T144240_L2A",
+      "segundos": 10.3,
+      "mib": 51,
+      "pixel_m": 10.0
+    },
+    "indices_santiago_5m.tif": {
+      "escena": "S2B_T19HCD_20260206T144240_L2A",
+      "segundos": 17.8,
+      "mib": 57,
+      "pixel_m": 5.0
+    },
+    "color_santiago_5m.tif": {
+      "escena": "S2B_T19HCD_20260206T144240_L2A",
+      "segundos": 17.9,
+      "mib": 58,
+      "pixel_m": 5.0
+    }
+  },
+  "comprobacion": {
+    "vina": {
+      "nbr": {
+        "error_ampliar": 0.0771,
+        "error_florast": 0.0552,
+        "cambio_pct": -28.4
+      },
+      "ndvi": {
+        "error_ampliar": 0.0328,
+        "error_florast": 0.03,
+        "cambio_pct": -8.8
+      }
+    },
+    "ohiggins": {
+      "nbr": {
+        "error_ampliar": 0.0767,
+        "error_florast": 0.0491,
+        "cambio_pct": -36.0
+      },
+      "ndvi": {
+        "error_ampliar": 0.036,
+        "error_florast": 0.0282,
+        "cambio_pct": -21.7
+      }
+    },
+    "santiago": {
+      "nbr": {
+        "error_ampliar": 0.1155,
+        "error_florast": 0.0908,
+        "cambio_pct": -21.4
+      },
+      "ndvi": {
+        "error_ampliar": 0.0729,
+        "error_florast": 0.0661,
+        "cambio_pct": -9.3
+      }
+    }
+  }
+}
