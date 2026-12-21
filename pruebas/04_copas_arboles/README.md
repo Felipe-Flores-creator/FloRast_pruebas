@@ -3,8 +3,51 @@
 **Pregunta:** ¿puede FloRast entrenar, solo en Rust y con memoria acotada, una red que encuentre copas de árboles en
 fotos aéreas de bosques que **nunca vio**? ¿Le gana a un método simple sin entrenamiento?
 
-> **Estado:** preparada; **los resultados aún no existen**. El entrenamiento corre en GitHub Actions (Windows),
-> no en un PC de 8 GB. Cuando corra, esta página tendrá los números y las figuras.
+**Respuesta corta:** sí entrena y funciona en bosques que no vio, pero **gana por poco** al índice de verdor: IoU de
+copa **0,45 frente a 0,42**. Es mucho más precisa (lo que marca como copa casi siempre lo es: 84 % frente a 60 %),
+pero encuentra solo la mitad de las copas. En coníferas con sombra (TEAK) fallan los dos métodos.
+
+Entrenada en GitHub Actions (Windows, 4 núcleos, sin GPU) con FloRast `3a4fbd9`: 40 épocas en 61 min.
+
+## Resultados en los 3 bosques de prueba (5 fotos, nunca vistas)
+
+| | IoU copa | F1 copa | Precisión | Exhaustividad | Exactitud global |
+|---|---|---|---|---|---|
+| **FloRast U-Net** | **0,45** | **0,62** | **0,84** | 0,50 | **83 %** |
+| Verdor ExG + Otsu (sin entrenar) | 0,42 | 0,59 | 0,60 | **0,59** | 77 % |
+
+Por foto (IoU de copa):
+
+| Foto | Bosque | U-Net | ExG | Qué pasó |
+|---|---|---|---|---|
+| BART_050 | New Hampshire, latifoliadas | **0,72** | 0,70 | Las dos aciertan; la U-Net da copas limpias y ExG un moteado |
+| DSNY_002 | Florida, un árbol | **0,30** | 0,04 | ExG marca todo el pasto verde; la U-Net no |
+| DSNY_025 | Florida | 0,31 | **0,56** | La U-Net se pierde las copas oscuras (baja exhaustividad) |
+| TEAK_049 | Sierra Nevada, coníferas | 0,02 | 0,02 | Las dos fallan: copas oscuras con mucha sombra, distintas a lo entrenado |
+| TEAK_718 | Sierra Nevada, un árbol | 0,00 | 0,01 | Un solo árbol chico entre rocas |
+
+![Entrenamiento](resultados/0_entrenamiento.png)
+![BART](resultados/2_BART_050_2019.png)
+![DSNY_025](resultados/4_DSNY_025_2018.png)
+![TEAK_049](resultados/5_TEAK_049_2018.png)
+
+Más figuras y todos los números en [`resultados/`](resultados/) (`metricas.json`, `epocas.jsonl`).
+
+## Lo que hay que decir con honestidad
+
+- **Pocos datos:** 12 fotos de entrenamiento (40 × 40 m cada una). Con tan poco, ganarle claramente a un índice
+  simple no está asegurado; es el resultado esperable de una red pequeña (0,49 millones de parámetros) entrenada
+  desde cero, sin pesos preentrenados.
+- **La validación salta mucho** (IoU entre 0,05 y 0,62 según la época) porque es una sola foto con 8 copas. El
+  modelo usado es el de la última época, no el mejor en validación.
+- **Memoria:** el entrenamiento reservó 469 MiB en el presupuesto de FloRast (límite elegido: 2048 MiB). El RSS
+  medido al final de cada época fue 49 MiB, pero ese muestreo **no capta el pico** dentro de la época: el pico
+  real queda por medir.
+- No se comparó con DeepForest (que es detección de cajas, no segmentación): eso es la siguiente prueba.
+
+## Cómo mejorarlo (siguiente paso)
+
+Más fotos de entrenamiento, partir de pesos preentrenados, elegir la época con la validación y usar más núcleos.
 
 ## Datos
 

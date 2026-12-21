@@ -12,7 +12,7 @@ código y lo que se midió, para que cualquiera pueda repetirla y comprobarla.
 |---|---|---|
 | 01 | [FloRast frente a GDAL](pruebas/01_florast_vs_gdal/README.md) | Une 4 vuelos de dron reales y calcula estadísticas por hectárea: mismos valores que GDAL, con un límite de memoria elegido por el usuario |
 | 02 | [NBR y NDVI en alta resolución](pruebas/02_indices_alta_resolucion/README.md) | Incendio de Viña del Mar, campo y ciudad con Sentinel-2: antes, después y comprobación con el valor real |
-| 04 | [Copas de árboles con una red entrenada en Rust](pruebas/04_copas_arboles/README.md) | Entrena una U-Net en Rust con 592 copas reales dibujadas a mano y la prueba en bosques que no vio, frente a un índice de verdor (resultados al terminar la CI) |
+| 04 | [Copas de árboles con una red entrenada en Rust](pruebas/04_copas_arboles/README.md) | Entrena una U-Net en Rust con 592 copas reales dibujadas a mano y la prueba en bosques que no vio, frente a un índice de verdor: IoU de copa 0,45 contra 0,42 |
 
 También hay una [muestra sin instalación](LEEME.md), con los resultados listos para abrir en QGIS:
 `python probar.py`.
