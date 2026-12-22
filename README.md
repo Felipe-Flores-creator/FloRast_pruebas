@@ -14,6 +14,8 @@ código y lo que se midió, para que cualquiera pueda repetirla y comprobarla.
 | 02 | [NBR y NDVI en alta resolución](pruebas/02_indices_alta_resolucion/README.md) | Incendio de Viña del Mar, campo y ciudad con Sentinel-2: antes, después y comprobación con el valor real |
 | 04 | [Copas de árboles con una red entrenada en Rust](pruebas/04_copas_arboles/README.md) | Entrena una U-Net en Rust con 592 copas reales dibujadas a mano y la prueba en bosques que no vio, frente a un índice de verdor: IoU de copa 0,45 contra 0,42. Un encoder preentrenado no lo mejoró (0,43) |
 | 05 | [Detección de árboles con DeepForest en Rust](pruebas/05_deteccion_arboles/README.md) | Corre los pesos de DeepForest en Rust puro: las mismas 688 cajas que el DeepForest original en Python (420 de 592 árboles; 4 veces más lento por ahora) |
+| 06 | [Entrenar un detector de árboles propio](pruebas/06_entrenar_detector/README.md) | Ajusta DeepForest con 160 fotos, solo con FloRast: en vuelos que no vio encuentra 442 de 708 árboles, frente a 183 del original, pero con muchas cajas de más (1.745 frente a 998) |
+| 07 | [Área quemada en Penco](pruebas/07_area_quemada_penco/README.md) | Entrena con un incendio y mapea el de Penco y Concepción de enero de 2026: IoU de 0,66 frente a Copernicus; un umbral de dNBR da 0,65 |
 
 También hay una [muestra sin instalación](LEEME.md), con los resultados listos para abrir en QGIS:
 `python probar.py`.
