@@ -6,6 +6,7 @@ entrenamiento y copia `metricas.json` y `epocas.jsonl`.
 
 import json
 import shutil
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -17,6 +18,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 aqui = Path(__file__).resolve().parent
+sys.path.insert(0, str(aqui.parent))
+from dibujar import segmentacion  # noqa: E402
+
+ver = aqui.parents[1] / "resultados" / "segmentacion_copas"
+ver.mkdir(parents=True, exist_ok=True)
 sal = aqui / "salida"
 res_in = sal / "resultado"
 res = aqui / "resultados"
@@ -70,5 +76,7 @@ for im in cfg["images"]:
     plt.tight_layout()
     plt.savefig(res / f"{k}_{im['name']}.png", dpi=90)
     plt.close()
+    segmentacion(rgb, verdad == 1, unet == 1, f"{im['name']} · bosque que la red no vio al entrenar",
+                 pi["unet"][1]["iou"] or 0, ver / f"{k}_{im['name']}.png")
     k += 1
 print("figuras en", res)

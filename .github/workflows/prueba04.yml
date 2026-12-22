@@ -21,8 +21,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 240
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
           repository: Felipe-Flores-creator/FloRast
           path: florast-src
@@ -32,7 +32,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: florast-src
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Dependencias de Python (preparar y graficar)
@@ -57,7 +57,7 @@ jobs:
         run: |
           git config user.name "florast-ci"
           git config user.email "florast-ci@users.noreply.github.com"
-          git add pruebas/04_copas_arboles/resultados
+          git add pruebas/04_copas_arboles/resultados resultados/segmentacion_copas
           git commit -m "Prueba 04: resultados de la CI (FloRast $((git -C florast-src rev-parse --short HEAD)))"
           git pull --rebase
           git push

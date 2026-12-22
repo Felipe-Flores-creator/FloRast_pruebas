@@ -18,6 +18,8 @@ aqui = Path(__file__).resolve().parent
 sal = aqui / "salida"
 res = aqui / "resultados"
 res.mkdir(exist_ok=True)
+ver_dir = aqui.parents[1] / "resultados" / "deteccion_arboles"
+ver_dir.mkdir(parents=True, exist_ok=True)
 cfg = json.loads((sal / "config.json").read_text())
 fr = json.loads((sal / "resultado" / "detecciones.json").read_text())
 ver = json.loads((sal / "resultado" / "verdad.json").read_text())
@@ -120,4 +122,5 @@ for im in cfg["images"]:
     plt.tight_layout()
     plt.savefig(res / f"{k}_{im['name']}.png", dpi=100)
     plt.close()
+    shutil.copy(res / f"{k}_{im['name']}.png", ver_dir)
     k += 1
