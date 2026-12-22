@@ -1,0 +1,65 @@
+# Prueba 05: detección de árboles con los pesos de DeepForest en Rust (FloRast) frente al
+# DeepForest original en Python. Corre en GitHub, no en el PC del usuario.
+name: prueba05-deteccion
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["pruebas/05_deteccion_arboles/*.py", ".github/workflows/prueba05.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prueba05
+  cancel-in-progress: false
+
+jobs:
+  detectar:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Felipe-Flores-creator/FloRast
+          path: florast-src
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: florast-src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias de Python
+        run: |
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install deepforest pyproj rasterio matplotlib numpy
+      - name: Datos NEON (los de la prueba 04)
+        working-directory: pruebas/04_copas_arboles
+        run: python preparar_datos.py
+      - name: Pesos de DeepForest y configuración
+        working-directory: pruebas/05_deteccion_arboles
+        run: python preparar.py
+      - name: Compilar
+        working-directory: florast-src
+        run: cargo build --release -p florast-ml --features nn --example detect_trees
+      - name: Detectar con FloRast (Rust)
+        run: florast-src\target\release\examples\detect_trees.exe pruebas\05_deteccion_arboles\salida\config.json
+      - name: Detectar con DeepForest (Python)
+        working-directory: pruebas/05_deteccion_arboles
+        run: python deepforest_ref.py
+      - name: Comparar y graficar
+        working-directory: pruebas/05_deteccion_arboles
+        run: python comparar.py
+      - name: Subir resultados
+        run: |
+          git config user.name "florast-ci"
+          git config user.email "florast-ci@users.noreply.github.com"
+          git add pruebas/05_deteccion_arboles/resultados
+          git commit -m "Prueba 05: resultados de la CI (FloRast $((git -C florast-src rev-parse --short HEAD)))"
+          git pull --rebase
+          git push

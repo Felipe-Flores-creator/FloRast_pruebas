@@ -33,6 +33,9 @@ ax[0].plot([e["epoch"] for e in ep], [e["train_loss"] for e in ep])
 ax[0].set_title("Pérdida de entrenamiento")
 ax[0].set_xlabel("época")
 ax[1].plot([e["epoch"] for e in ep], [e["val"][1]["iou"] if e["val"] else None for e in ep])
+if m.get("best_epoch"):
+    ax[1].axvline(m["best_epoch"], color="gray", ls="--", lw=1, label=f"modelo elegido (época {m['best_epoch']})")
+    ax[1].legend(fontsize=8)
 ax[1].set_title("IoU de copa en validación (OSBS)")
 ax[1].set_xlabel("época")
 plt.tight_layout()
@@ -58,7 +61,7 @@ for im in cfg["images"]:
     pi = next(p for p in m["per_image"] if p["name"] == im["name"])
     fig, axs = plt.subplots(1, 4, figsize=(16, 4.4))
     for a, (t, img) in zip(axs, [("Foto (10 cm)", rgb), ("Copas delineadas a mano", verdad),
-                                 (f"FloRast U-Net · IoU {pi['unet'][1]['iou'] or 0:.2f}", unet == 1),
+                                 (f"FloRast {'U-Net ResNet-18' if 'ResNet' in m.get('arch', '') else 'U-Net'} · IoU {pi['unet'][1]['iou'] or 0:.2f}", unet == 1),
                                  (f"Verdor ExG · IoU {pi['exg'][1]['iou'] or 0:.2f}", exg > thr)]):
         a.imshow(img if img.ndim == 3 else img, cmap=None if img.ndim == 3 else "Greens")
         a.set_title(t, fontsize=10)

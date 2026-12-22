@@ -45,6 +45,14 @@ Más figuras y todos los números en [`resultados/`](resultados/) (`metricas.jso
   real queda por medir.
 - No se comparó con DeepForest (que es detección de cajas, no segmentación): eso es la siguiente prueba.
 
+## Versión 2 (en curso)
+
+Se aplica lo que salió de la versión 1: U-Net con **encoder ResNet-18 preentrenado** en
+ImageNet (torchvision, BSD-3-Clause), tasa de aprendizaje con decaimiento coseno, la
+**mejor época según validación** y medición del **pico real de RSS** (cada 100 ms en otro
+hilo). Los números de arriba son de la versión 1; los de la versión 2 se agregan cuando
+termine la CI.
+
 ## Cómo mejorarlo (siguiente paso)
 
 Más fotos de entrenamiento, partir de pesos preentrenados, elegir la época con la validación y usar más núcleos.

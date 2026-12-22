@@ -133,13 +133,19 @@ config = {
     "out": "resultado",
     "chip": 128,
     "stride": 64,
-    "epochs": 40,
+    # v2: U-Net con encoder ResNet-18 preentrenado en ImageNet (torchvision,
+    # BSD-3-Clause), decaimiento coseno y la mejor época según validación.
+    # v1 (U-Net simple base 16, 40 épocas, lr 0.002) dio IoU de copa 0,45.
+    "arch": "resunet",
+    "resnet": 18,
+    "pretrained": "resnet18.safetensors",
+    "epochs": 25,
     "batch": 8,
-    "lr": 0.002,
-    "base": 16,
-    "depth": 3,
+    "lr": 0.0005,
+    "cosine": True,
+    "keep_best": True,
     "seed": 2026,
-    "memory_mib": 2048,
+    "memory_mib": 3072,
     "positive_weight": 1.0,
 }
 (salida / "config.json").write_text(json.dumps(config, indent=2))
