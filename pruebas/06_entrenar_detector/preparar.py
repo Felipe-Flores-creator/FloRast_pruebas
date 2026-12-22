@@ -13,6 +13,7 @@ Escribe `salida/datos/`, `salida/config.json` y `resultados/fotos.csv` (origen y
 
 import csv
 import json
+import time
 import urllib.request
 from pathlib import Path
 
@@ -37,9 +38,20 @@ resultados.mkdir(exist_ok=True)
 
 
 def bajar(url, ruta):
-    if not ruta.exists():
-        print("bajando", url, flush=True)
-        urllib.request.urlretrieve(url, ruta)
+    """Baja `url` una sola vez, con reintentos: los archivos pesan cientos de MB."""
+    parcial = ruta.with_suffix(".parcial")
+    for intento in range(5):
+        if ruta.exists():
+            break
+        try:
+            print("bajando", url, flush=True)
+            urllib.request.urlretrieve(url, parcial)
+            parcial.replace(ruta)
+        except OSError as e:
+            if intento == 4:
+                raise
+            print(f"falló ({e}); se reintenta", flush=True)
+            time.sleep(20 * (intento + 1))
     return ruta
 
 
