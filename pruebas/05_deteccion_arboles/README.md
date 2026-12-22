@@ -4,7 +4,34 @@
 ResNet-50 con FPN, pesos `weecology/deepforest-tree`, licencia MIT) en Rust puro, sin
 Python, y obtener las mismas cajas que el DeepForest original?
 
-> **Estado:** preparada; **los resultados aún no existen** (se generan en GitHub Actions).
+**Respuesta: sí.** FloRast (Rust, sin PyTorch) da **las mismas 688 cajas** que el DeepForest original
+(versión 2.1.0) en las 18 fotos: los bordes difieren a lo más 0,00006 píxeles y los puntajes 0,000001.
+Corrida en GitHub Actions con FloRast `f8f8b15`.
+
+## Resultados
+
+| | Aciertos (de 592 copas) | Falsos positivos | Precisión | Exhaustividad | Tiempo (18 fotos) |
+|---|---|---|---|---|---|
+| **FloRast** (Rust) | 420 | 268 | 0,61 | 0,71 | 98 s |
+| DeepForest (Python, PyTorch) | 420 | 268 | 0,61 | 0,71 | 25 s |
+
+- **Iguales:** 688 de 688 cajas emparejadas casi exactas.
+- **Memoria de FloRast:** pico real de 283 MiB, medido cada 50 ms.
+- **Velocidad:** FloRast es unas 4 veces más lento que PyTorch en CPU. Hay que optimizarlo.
+- La configuración de DeepForest se leyó del paquete real: umbral 0,1, NMS 0,05, redimensionado a 800 y
+  normalización de ImageNet.
+
+![BART](resultados/2_BART_050_2019.png)
+![DSNY_025](resultados/4_DSNY_025_2018.png)
+
+Todos los números están en [`resultados/comparacion.json`](resultados/comparacion.json).
+
+## Lo que se corrigió en el camino
+
+En la primera corrida (FloRast `21b1d3e`) las cajas eran casi iguales, pero no idénticas: 618 de 681
+emparejadas. La causa estaba en las fotos NEON, que declaran 255 como "sin dato" aunque 255 también es el
+blanco. FloRast trataba esos píxeles como vacíos y DeepForest los usaba tal cual. Ahora la detección
+ignora el nodata por defecto, como DeepForest (`use_nodata=False`).
 
 ## Qué se compara
 
