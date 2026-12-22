@@ -49,6 +49,7 @@ tot = {"florast": [0, 0, 0], "deepforest": [0, 0, 0]}
 acuerdo = {"florast": 0, "deepforest": 0, "pares": 0, "dif_coord_max": 0.0,
            "dif_coord_media": 0.0, "dif_puntaje_max": 0.0}
 dif = []
+pares_detalle = []
 for name in ver:
     t, a, b = ver[name], fr[name], df["cajas"][name]
     for k, pred in (("florast", a), ("deepforest", b)):
@@ -64,7 +65,16 @@ for name in ver:
         dif.extend(d)
         acuerdo["dif_coord_max"] = max(acuerdo["dif_coord_max"], max(d))
         acuerdo["dif_puntaje_max"] = max(acuerdo["dif_puntaje_max"], abs(p[4] - q[4]))
+        pares_detalle.append({"imagen": name, "florast": p, "deepforest": q,
+                              "dif_coord": max(d), "dif_puntaje": abs(p[4] - q[4])})
 acuerdo["dif_coord_media"] = float(np.mean(dif)) if dif else None
+acuerdo["pares_casi_exactos"] = sum(1 for x in pares_detalle
+                                    if x["dif_coord"] < 0.5 and x["dif_puntaje"] < 0.01)
+acuerdo["pares_mas_distintos"] = sorted(pares_detalle, key=lambda x: -x["dif_puntaje"])[:10]
+# Primeras cajas de cada imagen, para comparar a ojo.
+acuerdo["muestra"] = {n: {"florast": sorted(fr[n], key=lambda c: -c[4])[:3],
+                          "deepforest": sorted(df["cajas"][n], key=lambda c: -c[4])[:3]}
+                      for n in list(ver)[:3]}
 
 
 def pr(v):
