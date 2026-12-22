@@ -1,0 +1,67 @@
+# Prueba 06: entrenar un detector de árboles propio con FloRast y compararlo con el original.
+# Corre en GitHub, no en el PC del usuario.
+name: prueba06-entrenar-detector
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["pruebas/06_entrenar_detector/*.py", ".github/workflows/prueba06.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prueba06
+  cancel-in-progress: false
+
+jobs:
+  entrenar:
+    runs-on: windows-latest
+    timeout-minutes: 340
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: Felipe-Flores-creator/FloRast
+          path: florast-src
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: florast-src
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Dependencias de Python (preparar y graficar)
+        run: python -m pip install pyproj rasterio matplotlib numpy pyarrow "maturin>=1.16,<2"
+      - name: Datos
+        working-directory: pruebas/06_entrenar_detector
+        run: python preparar.py
+      - name: Instalar FloRast desde el repositorio
+        working-directory: florast-src
+        run: |
+          .\crates\florast-py\build_wheel.ps1 -Maturin maturin -Python python -Out wheels
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -m pip install (Get-ChildItem wheels\*.whl).FullName
+      - name: Entrenar y aplicar
+        working-directory: pruebas/06_entrenar_detector
+        run: |
+          python entrenar.py 2>&1 | Tee-Object -FilePath salida\registro.txt
+          $code = $LASTEXITCODE
+          Get-Content salida\registro.txt -Tail 6 | ForEach-Object { Write-Output "::notice title=prueba06::$_" }
+          exit $code
+      - name: Medir y dibujar
+        working-directory: pruebas/06_entrenar_detector
+        run: python graficar.py
+      - name: Subir resultados
+        run: |
+          git config user.name "florast-ci"
+          git config user.email "florast-ci@users.noreply.github.com"
+          git add pruebas/06_entrenar_detector/resultados resultados/detector_entrenado
+          git commit -m "Prueba 06: resultados de la CI (FloRast $((git -C florast-src rev-parse --short HEAD)))"
+          git pull --rebase
+          git push
