@@ -91,6 +91,8 @@ def procesar(parquet, division_de):
             if len(objetos) < MIN_ARBOLES or "NC" in r["license"] or "SA" in r["license"]:
                 continue
             with MemoryFile(r["image"]["bytes"]) as m, m.open() as s:
+                if s.count < 3 or s.dtypes[0] != "uint8":
+                    continue  # hay fotos en blanco y negro; el detector usa color
                 img = s.read([1, 2, 3])
             hallado = mejor_recorte(objetos, img)
             if not hallado:
