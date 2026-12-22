@@ -1,0 +1,52 @@
+{
+  "iou_verdad": 0.4,
+  "florast": {
+    "aciertos": 391,
+    "falsos_pos": 290,
+    "omitidos": 201,
+    "precision": 0.5741556534508077,
+    "exhaustividad": 0.660472972972973
+  },
+  "deepforest": {
+    "aciertos": 420,
+    "falsos_pos": 268,
+    "omitidos": 172,
+    "precision": 0.6104651162790697,
+    "exhaustividad": 0.7094594594594594
+  },
+  "acuerdo_florast_deepforest": {
+    "florast": 681,
+    "deepforest": 688,
+    "pares": 618,
+    "dif_coord_max": 31.888288408203124,
+    "dif_coord_media": 0.8524462477412194,
+    "dif_puntaje_max": 0.3198760306312561
+  },
+  "deepforest_info": {
+    "deepforest_version": "2.1.0",
+    "score_thresh": 0.1,
+    "nms_thresh": 0.05,
+    "detections_per_img": 300,
+    "topk_candidates": 1000,
+    "min_size": [
+      800
+    ],
+    "max_size": 1333,
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "config_score_thresh": 0.1,
+    "config_nms_thresh": 0.05
+  },
+  "segundos_florast": 56.3909321,
+  "segundos_deepforest": 15.553884983062744,
+  "rss_pico_florast_mib": 282.53125,
+  "presupuesto_pico_florast_mib": 623.9639940261841
+}
