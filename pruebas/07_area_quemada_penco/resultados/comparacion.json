@@ -1,0 +1,16 @@
+{
+  "umbral_dnbr": 0.17,
+  "copernicus_ha": 13332,
+  "florast": {
+    "iou": 0.6624646958345313,
+    "precision": 0.6916235000187602,
+    "exhaustividad": 0.9401668116768174,
+    "hectareas": 18124
+  },
+  "dnbr": {
+    "iou": 0.6508761030504135,
+    "precision": 0.679180524779824,
+    "exhaustividad": 0.9398247877351414,
+    "hectareas": 18449
+  }
+}
