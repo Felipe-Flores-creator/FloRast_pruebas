@@ -26,12 +26,15 @@ Por foto (IoU de copa):
 | TEAK_049 | Sierra Nevada, coníferas | 0,02 | 0,02 | Las dos fallan: copas oscuras con mucha sombra, distintas a lo entrenado |
 | TEAK_718 | Sierra Nevada, un árbol | 0,00 | 0,01 | Un solo árbol chico entre rocas |
 
+Las figuras corresponden a la versión 2 (ver más abajo); la tabla de arriba, a la versión 1.
+
 ![Entrenamiento](resultados/0_entrenamiento.png)
 ![BART](resultados/2_BART_050_2019.png)
 ![DSNY_025](resultados/4_DSNY_025_2018.png)
 ![TEAK_049](resultados/5_TEAK_049_2018.png)
 
-Más figuras y todos los números en [`resultados/`](resultados/) (`metricas.json`, `epocas.jsonl`).
+Más figuras y todos los números en [`resultados/`](resultados/) (`metricas.json`, `epocas.jsonl`). Los números de la
+versión 1 están en el commit `330da5d`.
 
 ## Lo que hay que decir con honestidad
 
@@ -45,17 +48,39 @@ Más figuras y todos los números en [`resultados/`](resultados/) (`metricas.jso
   real queda por medir.
 - No se comparó con DeepForest (que es detección de cajas, no segmentación): eso es la siguiente prueba.
 
-## Versión 2 (en curso)
+## Versión 2: encoder ResNet-18 preentrenado
 
-Se aplica lo que salió de la versión 1: U-Net con **encoder ResNet-18 preentrenado** en
-ImageNet (torchvision, BSD-3-Clause), tasa de aprendizaje con decaimiento coseno, la
-**mejor época según validación** y medición del **pico real de RSS** (cada 100 ms en otro
-hilo). Los números de arriba son de la versión 1; los de la versión 2 se agregan cuando
-termine la CI.
+Se probó lo que parecía faltar en la versión 1: un encoder ResNet-18 preentrenado en ImageNet (torchvision,
+BSD-3-Clause), tasa de aprendizaje con decaimiento coseno, la mejor época según validación y el pico real de
+memoria. FloRast `21b1d3e`, 25 épocas en 83 min, 14,4 millones de parámetros.
+
+**No mejoró.** En conjunto queda igual o apenas por debajo de la versión 1:
+
+| | IoU copa | F1 copa | Precisión | Exhaustividad | Exactitud global |
+|---|---|---|---|---|---|
+| U-Net simple (versión 1) | **0,45** | **0,62** | **0,84** | 0,50 | **83 %** |
+| U-Net con ResNet-18 (versión 2) | 0,43 | 0,60 | 0,81 | 0,48 | 82 % |
+| Verdor ExG + Otsu (sin entrenar) | 0,42 | 0,59 | 0,60 | **0,59** | 77 % |
+
+| Foto (IoU de copa) | Versión 1 | Versión 2 | ExG |
+|---|---|---|---|
+| BART_050 | 0,72 | **0,77** | 0,70 |
+| DSNY_002 | **0,30** | 0,02 | 0,04 |
+| DSNY_025 | 0,31 | 0,00 | **0,56** |
+| TEAK_049 | 0,02 | **0,12** | 0,02 |
+| TEAK_718 | 0,00 | 0,00 | 0,01 |
+
+- **Es muy despareja:** es la mejor en el bosque cerrado de BART, pero en Florida (DSNY) casi no marca copas.
+- **Se sobreajusta:** la mejor época fue **la primera**. Desde ahí la pérdida de entrenamiento sigue bajando (de 0,54
+  a 0,23), mientras el IoU de copa en validación cae de 0,64 a 0,27. Son muchos parámetros para 12 fotos.
+- **La validación es una sola foto**, así que elegir la época con ella es casi un sorteo.
+- **Memoria:** pico real de RSS de **576 MiB**; FloRast había reservado 1519 MiB. La reserva es segura, pero
+  bastante más alta de lo necesario.
 
 ## Cómo mejorarlo (siguiente paso)
 
-Más fotos de entrenamiento, partir de pesos preentrenados, elegir la época con la validación y usar más núcleos.
+Lo que limita es la **cantidad de datos**, no la red: hacen falta más fotos etiquetadas de más bosques, y varias de
+ellas en validación.
 
 ## Datos
 
