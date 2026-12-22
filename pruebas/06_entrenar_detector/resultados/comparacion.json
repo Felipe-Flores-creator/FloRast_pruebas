@@ -1,0 +1,736 @@
+{
+ "iou": 0.5,
+ "total": {
+  "arboles": 708,
+  "antes": [
+   183,
+   998
+  ],
+  "despues": [
+   442,
+   1745
+  ]
+ },
+ "fotos": [
+  {
+   "foto": "test_4363",
+   "arboles": 15,
+   "antes": {
+    "aciertos": 6,
+    "de_mas": 5
+   },
+   "despues": {
+    "aciertos": 11,
+    "de_mas": 23
+   }
+  },
+  {
+   "foto": "test_5025",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 0
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 38
+   }
+  },
+  {
+   "foto": "test_934",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 5,
+    "de_mas": 12
+   },
+   "despues": {
+    "aciertos": 6,
+    "de_mas": 23
+   }
+  },
+  {
+   "foto": "test_395",
+   "arboles": 7,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 16
+   },
+   "despues": {
+    "aciertos": 2,
+    "de_mas": 31
+   }
+  },
+  {
+   "foto": "test_1823",
+   "arboles": 16,
+   "antes": {
+    "aciertos": 10,
+    "de_mas": 4
+   },
+   "despues": {
+    "aciertos": 12,
+    "de_mas": 19
+   }
+  },
+  {
+   "foto": "test_3536",
+   "arboles": 5,
+   "antes": {
+    "aciertos": 2,
+    "de_mas": 2
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 8
+   }
+  },
+  {
+   "foto": "test_528",
+   "arboles": 15,
+   "antes": {
+    "aciertos": 4,
+    "de_mas": 26
+   },
+   "despues": {
+    "aciertos": 8,
+    "de_mas": 29
+   }
+  },
+  {
+   "foto": "test_2695",
+   "arboles": 13,
+   "antes": {
+    "aciertos": 4,
+    "de_mas": 9
+   },
+   "despues": {
+    "aciertos": 6,
+    "de_mas": 14
+   }
+  },
+  {
+   "foto": "test_1445",
+   "arboles": 9,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 24
+   },
+   "despues": {
+    "aciertos": 5,
+    "de_mas": 44
+   }
+  },
+  {
+   "foto": "test_3653",
+   "arboles": 9,
+   "antes": {
+    "aciertos": 2,
+    "de_mas": 1
+   },
+   "despues": {
+    "aciertos": 9,
+    "de_mas": 34
+   }
+  },
+  {
+   "foto": "test_2953",
+   "arboles": 10,
+   "antes": {
+    "aciertos": 5,
+    "de_mas": 13
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 29
+   }
+  },
+  {
+   "foto": "test_1111",
+   "arboles": 9,
+   "antes": {
+    "aciertos": 3,
+    "de_mas": 11
+   },
+   "despues": {
+    "aciertos": 6,
+    "de_mas": 29
+   }
+  },
+  {
+   "foto": "test_3617",
+   "arboles": 25,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 49
+   },
+   "despues": {
+    "aciertos": 1,
+    "de_mas": 59
+   }
+  },
+  {
+   "foto": "test_3459",
+   "arboles": 16,
+   "antes": {
+    "aciertos": 5,
+    "de_mas": 18
+   },
+   "despues": {
+    "aciertos": 12,
+    "de_mas": 48
+   }
+  },
+  {
+   "foto": "test_741",
+   "arboles": 8,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 17
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 16
+   }
+  },
+  {
+   "foto": "test_3193",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 23
+   },
+   "despues": {
+    "aciertos": 5,
+    "de_mas": 35
+   }
+  },
+  {
+   "foto": "test_973",
+   "arboles": 10,
+   "antes": {
+    "aciertos": 7,
+    "de_mas": 8
+   },
+   "despues": {
+    "aciertos": 10,
+    "de_mas": 12
+   }
+  },
+  {
+   "foto": "test_480",
+   "arboles": 33,
+   "antes": {
+    "aciertos": 2,
+    "de_mas": 48
+   },
+   "despues": {
+    "aciertos": 17,
+    "de_mas": 57
+   }
+  },
+  {
+   "foto": "test_2480",
+   "arboles": 11,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 0
+   },
+   "despues": {
+    "aciertos": 5,
+    "de_mas": 18
+   }
+  },
+  {
+   "foto": "test_714",
+   "arboles": 9,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 6
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 35
+   }
+  },
+  {
+   "foto": "test_3626",
+   "arboles": 12,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 8
+   },
+   "despues": {
+    "aciertos": 5,
+    "de_mas": 46
+   }
+  },
+  {
+   "foto": "test_546",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 3,
+    "de_mas": 16
+   },
+   "despues": {
+    "aciertos": 6,
+    "de_mas": 14
+   }
+  },
+  {
+   "foto": "test_1726",
+   "arboles": 24,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 51
+   },
+   "despues": {
+    "aciertos": 10,
+    "de_mas": 56
+   }
+  },
+  {
+   "foto": "test_106",
+   "arboles": 8,
+   "antes": {
+    "aciertos": 2,
+    "de_mas": 33
+   },
+   "despues": {
+    "aciertos": 6,
+    "de_mas": 28
+   }
+  },
+  {
+   "foto": "test_4724",
+   "arboles": 7,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 2
+   },
+   "despues": {
+    "aciertos": 2,
+    "de_mas": 7
+   }
+  },
+  {
+   "foto": "test_375",
+   "arboles": 8,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 9
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 24
+   }
+  },
+  {
+   "foto": "test_3345",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 23
+   },
+   "despues": {
+    "aciertos": 3,
+    "de_mas": 27
+   }
+  },
+  {
+   "foto": "test_2371",
+   "arboles": 9,
+   "antes": {
+    "aciertos": 4,
+    "de_mas": 19
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 30
+   }
+  },
+  {
+   "foto": "test_1928",
+   "arboles": 15,
+   "antes": {
+    "aciertos": 7,
+    "de_mas": 12
+   },
+   "despues": {
+    "aciertos": 10,
+    "de_mas": 32
+   }
+  },
+  {
+   "foto": "test_2272",
+   "arboles": 9,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 3
+   },
+   "despues": {
+    "aciertos": 8,
+    "de_mas": 15
+   }
+  },
+  {
+   "foto": "test_3124",
+   "arboles": 8,
+   "antes": {
+    "aciertos": 5,
+    "de_mas": 5
+   },
+   "despues": {
+    "aciertos": 5,
+    "de_mas": 21
+   }
+  },
+  {
+   "foto": "test_4446",
+   "arboles": 11,
+   "antes": {
+    "aciertos": 5,
+    "de_mas": 9
+   },
+   "despues": {
+    "aciertos": 11,
+    "de_mas": 12
+   }
+  },
+  {
+   "foto": "test_3123",
+   "arboles": 7,
+   "antes": {
+    "aciertos": 2,
+    "de_mas": 17
+   },
+   "despues": {
+    "aciertos": 6,
+    "de_mas": 32
+   }
+  },
+  {
+   "foto": "test_2699",
+   "arboles": 5,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 1
+   },
+   "despues": {
+    "aciertos": 3,
+    "de_mas": 16
+   }
+  },
+  {
+   "foto": "test_2425",
+   "arboles": 11,
+   "antes": {
+    "aciertos": 3,
+    "de_mas": 1
+   },
+   "despues": {
+    "aciertos": 10,
+    "de_mas": 14
+   }
+  },
+  {
+   "foto": "test_2105",
+   "arboles": 8,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 18
+   },
+   "despues": {
+    "aciertos": 5,
+    "de_mas": 54
+   }
+  },
+  {
+   "foto": "test_503",
+   "arboles": 55,
+   "antes": {
+    "aciertos": 12,
+    "de_mas": 20
+   },
+   "despues": {
+    "aciertos": 26,
+    "de_mas": 22
+   }
+  },
+  {
+   "foto": "test_4136",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 44
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 30
+   }
+  },
+  {
+   "foto": "test_807",
+   "arboles": 13,
+   "antes": {
+    "aciertos": 7,
+    "de_mas": 23
+   },
+   "despues": {
+    "aciertos": 12,
+    "de_mas": 46
+   }
+  },
+  {
+   "foto": "test_2307",
+   "arboles": 11,
+   "antes": {
+    "aciertos": 4,
+    "de_mas": 10
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 20
+   }
+  },
+  {
+   "foto": "test_1085",
+   "arboles": 14,
+   "antes": {
+    "aciertos": 3,
+    "de_mas": 30
+   },
+   "despues": {
+    "aciertos": 12,
+    "de_mas": 33
+   }
+  },
+  {
+   "foto": "test_3723",
+   "arboles": 13,
+   "antes": {
+    "aciertos": 6,
+    "de_mas": 13
+   },
+   "despues": {
+    "aciertos": 12,
+    "de_mas": 36
+   }
+  },
+  {
+   "foto": "test_75",
+   "arboles": 9,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 38
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 40
+   }
+  },
+  {
+   "foto": "test_218",
+   "arboles": 9,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 6
+   },
+   "despues": {
+    "aciertos": 5,
+    "de_mas": 56
+   }
+  },
+  {
+   "foto": "test_933",
+   "arboles": 5,
+   "antes": {
+    "aciertos": 3,
+    "de_mas": 18
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 35
+   }
+  },
+  {
+   "foto": "test_904",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 10
+   },
+   "despues": {
+    "aciertos": 5,
+    "de_mas": 31
+   }
+  },
+  {
+   "foto": "test_4019",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 3,
+    "de_mas": 16
+   },
+   "despues": {
+    "aciertos": 3,
+    "de_mas": 18
+   }
+  },
+  {
+   "foto": "test_814",
+   "arboles": 5,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 17
+   },
+   "despues": {
+    "aciertos": 3,
+    "de_mas": 25
+   }
+  },
+  {
+   "foto": "test_932",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 12
+   },
+   "despues": {
+    "aciertos": 6,
+    "de_mas": 19
+   }
+  },
+  {
+   "foto": "test_2461",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 21
+   },
+   "despues": {
+    "aciertos": 3,
+    "de_mas": 22
+   }
+  },
+  {
+   "foto": "test_3622",
+   "arboles": 19,
+   "antes": {
+    "aciertos": 4,
+    "de_mas": 9
+   },
+   "despues": {
+    "aciertos": 13,
+    "de_mas": 31
+   }
+  },
+  {
+   "foto": "test_3830",
+   "arboles": 14,
+   "antes": {
+    "aciertos": 8,
+    "de_mas": 19
+   },
+   "despues": {
+    "aciertos": 14,
+    "de_mas": 13
+   }
+  },
+  {
+   "foto": "test_495",
+   "arboles": 22,
+   "antes": {
+    "aciertos": 10,
+    "de_mas": 30
+   },
+   "despues": {
+    "aciertos": 18,
+    "de_mas": 20
+   }
+  },
+  {
+   "foto": "test_157",
+   "arboles": 6,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 28
+   },
+   "despues": {
+    "aciertos": 5,
+    "de_mas": 47
+   }
+  },
+  {
+   "foto": "test_3547",
+   "arboles": 23,
+   "antes": {
+    "aciertos": 0,
+    "de_mas": 22
+   },
+   "despues": {
+    "aciertos": 15,
+    "de_mas": 18
+   }
+  },
+  {
+   "foto": "test_3233",
+   "arboles": 11,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 7
+   },
+   "despues": {
+    "aciertos": 3,
+    "de_mas": 20
+   }
+  },
+  {
+   "foto": "test_3903",
+   "arboles": 17,
+   "antes": {
+    "aciertos": 6,
+    "de_mas": 44
+   },
+   "despues": {
+    "aciertos": 11,
+    "de_mas": 32
+   }
+  },
+  {
+   "foto": "test_1234",
+   "arboles": 11,
+   "antes": {
+    "aciertos": 7,
+    "de_mas": 9
+   },
+   "despues": {
+    "aciertos": 9,
+    "de_mas": 42
+   }
+  },
+  {
+   "foto": "test_758",
+   "arboles": 10,
+   "antes": {
+    "aciertos": 1,
+    "de_mas": 19
+   },
+   "despues": {
+    "aciertos": 4,
+    "de_mas": 44
+   }
+  },
+  {
+   "foto": "test_4263",
+   "arboles": 19,
+   "antes": {
+    "aciertos": 11,
+    "de_mas": 14
+   },
+   "despues": {
+    "aciertos": 14,
+    "de_mas": 16
+   }
+  }
+ ]
+}
